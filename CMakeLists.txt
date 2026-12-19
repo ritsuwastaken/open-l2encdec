@@ -1,5 +1,5 @@
 cmake_minimum_required(VERSION 3.28)
-project(l2encdec VERSION 2.0.0 LANGUAGES C CXX)
+project(l2encdec VERSION 2.0.1 LANGUAGES C CXX)
 
 include(FetchContent)
 include(GenerateExportHeader)
@@ -11,13 +11,13 @@ option(L2ENCDEC_BUILD_TESTS "Build tests" ${PROJECT_IS_TOP_LEVEL})
 fetchcontent_declare(
     libtomcrypt
     GIT_REPOSITORY https://github.com/libtom/libtomcrypt.git
-    GIT_TAG 6c6d5104de66f3ca0dfd7b68540ef86869982b07
+    GIT_TAG 9cbe7dbad02653b6d75fe41952f614bd46300873
     EXCLUDE_FROM_ALL
 )
 fetchcontent_declare(
     libtommath
     GIT_REPOSITORY https://github.com/libtom/libtommath.git
-    GIT_TAG ae40a87a920099a7d9d00979570e0c8d917a1fd7
+    GIT_TAG 76f6321cda7a22f344aaa9d58977965f75f2de5f
     EXCLUDE_FROM_ALL
 )
 fetchcontent_declare(
