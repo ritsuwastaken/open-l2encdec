@@ -1,4 +1,5 @@
 #include "rsa.h"
+#include <algorithm>
 #include <cstdint>
 #include <gtest/gtest.h>
 #include <l2encdec.h>
@@ -20,6 +21,16 @@ TEST(RSABasic, AddRemovePaddingRoundTrip)
     EXPECT_EQ(out_size, input.size());
     std::string result(out.begin(), out.end());
     EXPECT_EQ(result, plain);
+}
+
+TEST(RSABasic, RemovePaddingReadsPayloadAfterSize)
+{
+    std::vector<uint8_t> block(128, 0);
+    block[3] = 5;
+    std::copy_n(std::vector<uint8_t>{1, 2, 3, 4, 5}.begin(), 5, block.begin() + 4);
+    std::vector<uint8_t> out;
+    EXPECT_EQ(rsa::remove_padding(out, block), 5u);
+    EXPECT_EQ(out, (std::vector<uint8_t>{1, 2, 3, 4, 5}));
 }
 
 TEST(RSAEncryptDecrypt, EncryptDecryptRoundTrip)

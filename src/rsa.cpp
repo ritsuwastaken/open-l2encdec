@@ -171,6 +171,8 @@ size_t rsa::remove_padding(std::vector<uint8_t> &output, std::span<const uint8_t
         size_t size_byte = input[offset + 3];
         size_t chunk_size = std::min(size_byte, BLOCK_BODY_SIZE);
         size_t data_offset = offset + BLOCK_SIZE - align_to_4_bytes(chunk_size);
+        if (std::any_of(input.begin() + offset + 4, input.begin() + data_offset, [](uint8_t b) { return b != 0; }))
+            data_offset = offset + 4;
         if (data_offset + chunk_size > input.size()) break;
         output.insert(output.end(), input.begin() + data_offset,
                       input.begin() + data_offset + chunk_size);
